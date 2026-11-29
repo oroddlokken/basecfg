@@ -527,3 +527,25 @@ def test_runtime_prefix_override() -> None:
 
     config = voecfgTestConfig(prefix="voecfg")
     assert config.env1 == "959"
+
+
+def test_inherited_annotations_load(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hints are read off the class, so 3.14+ (PEP 749) still finds them."""
+    monkeypatch.setenv("VOECFG_PARENT_FIELD", "7")
+    monkeypatch.setenv("VOECFG_CHILD_FIELD", "x")
+
+    class ParentConfig(BaseConfig):
+        _prefix = "voecfg"
+        parent_field: int
+
+    class ChildConfig(ParentConfig):
+        child_field: str
+
+        @property
+        def derived(self) -> str:
+            return f"{self.child_field}{self.parent_field}"
+
+    config = ChildConfig()
+    assert config.parent_field == 7
+    assert config.child_field == "x"
+    assert config.derived == "x7"

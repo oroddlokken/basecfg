@@ -253,7 +253,9 @@ class _Base:
                     type_hints[member] = type(val)
 
             # Get all members of the class with type hints
-            type_hints.update(get_type_hints(self))
+            # Look hints up on the class: since 3.14 (PEP 749) they are not
+            # found through an instance.
+            type_hints.update(get_type_hints(cls))
             for member, hint in type_hints.items():
                 # get_type_hints behave different in 3.10+
                 if member.startswith("_"):
