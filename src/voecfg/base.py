@@ -257,9 +257,8 @@ class _Base:
             # found through an instance.
             type_hints.update(get_type_hints(cls))
             for member, hint in type_hints.items():
-                # get_type_hints behave different in 3.10+
+                # Private members are not config fields
                 if member.startswith("_"):
-                    # the ignore below is needed for 3.10+ to make coverage happy
                     continue  # pragma: no cover
 
                 # We only want members with no value at all

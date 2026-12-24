@@ -1,5 +1,5 @@
 # voecfg / basecfg [0]
-Minimal configuration management library for Python. Written in pure Python with no* dependencies. Runs on Python 3.10+.
+Minimal configuration management library for Python. Written in pure Python with no* dependencies. Runs on Python 3.12+.
 
 `*`but it is supercharged with [python-dotenv](https://pypi.org/project/python-dotenv/) and [toml](https://pypi.org/project/toml/), and is tested with them.
 
