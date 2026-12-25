@@ -15,6 +15,14 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/voecfg"]
 
+[tool.hatch.build.targets.sdist]
+# Without this list the sdist has every tracked file, the issues in .dogcats included.
+include = [
+  "/src",
+  "/README.md",
+  "/LICENSE",
+]
+
 # PEP 735 dependency groups — NOT [project.optional-dependencies]
 [dependency-groups]
 dev = [

@@ -102,4 +102,12 @@ Checking for dead code:
 just vulture
 ```
 
+### Releasing
+Set the new version with `uv version <version>`, commit it, then push a tag with the same version:
+```
+git tag v<version>
+git push origin v<version>
+```
+The tag starts [release.yml](.github/workflows/release.yml), which runs the checks, builds the sdist and the wheel, and creates a GitHub release with both. It fails if the tag does not match the version in `pyproject.toml`.
+
 ##### [0] The library was originally called basecfg, but was later renamed since there is a similar project with that name.
