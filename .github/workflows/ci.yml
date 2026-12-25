@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # The checks do not read the issues.
+    paths-ignore: ['.dogcats/**']
+  pull_request:
+    branches: [main]
+  # release.yml runs these checks before it builds.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Each push to main has a group of its
+# own and is never cancelled, so every pushed commit gets a result. When release.yml calls
+# this file, github.workflow is "Release", so a tag and its commit do not cancel each other.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.15"
+
+      # --locked fails when uv.lock does not match pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run just lint
+
+      # Not `just lint-pyright`, which downloads the latest pyright: this runs the version
+      # in uv.lock, so a new pyright release cannot fail an unchanged commit.
+      - name: Check types
+        run: uv run pyright src tests
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version that requires-python allows, and the newest release.
+        python-version: ["3.12", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Test
+        run: uv run pytest --timeout 30 tests
