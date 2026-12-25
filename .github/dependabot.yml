@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # The workflows pin each action to a commit, so none is updated without this.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # One pull request for all of them.
+    groups:
+      actions:
+        patterns: ["*"]
