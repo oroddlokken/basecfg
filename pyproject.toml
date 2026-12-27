@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
-extras = ["python-dotenv>=1.0.0", "toml>=0.10.2"]
+extras = ["python-dotenv>=1.2.5", "toml>=0.10.2"]
 
 [build-system]
 requires = ["hatchling"]
@@ -26,7 +26,7 @@ include = [
 # PEP 735 dependency groups — NOT [project.optional-dependencies]
 [dependency-groups]
 dev = [
-    "ruff>=0.17.6",
+    "ruff>=0.17.8",
     "vulture>=2.16",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
@@ -35,9 +35,9 @@ dev = [
     "pytest-xdist[psutil]>=3.8.0",
     "pytest-xdist==3.8.0",
     "pytest-timeout>=2.4.0",
-    "pytest-testmon>=2.2.0",
-    "python-dotenv>=1.2.4",
-    "rust-just>=1.59.0", # the justfile recipes are the documented dev entrypoint
+    "pytest-testmon>=2.4.2",
+    "python-dotenv>=1.2.5",
+    "rust-just>=1.60.0", # the justfile recipes are the documented dev entrypoint
     "toml>=0.10.2",
 ]
 
