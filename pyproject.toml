@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
-extras = ["python-dotenv>=1.2.5", "toml>=0.10.2"]
+extras = ["python-dotenv>=1.0.0", "toml>=0.10.2"]
 
 [build-system]
 requires = ["hatchling"]
